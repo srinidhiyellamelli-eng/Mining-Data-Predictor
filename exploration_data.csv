@@ -1,0 +1,6 @@
+zone,latitude,longitude,satellite_indicator,geological_indicator,soil_indicator,vegetation_index
+Zone A,21.15,79.08,0.94,0.92,0.88,0.84
+Zone B,21.30,79.25,0.88,0.86,0.82,0.79
+Zone C,20.95,78.90,0.79,0.76,0.72,0.70
+Zone D,21.45,78.85,0.70,0.67,0.63,0.61
+Zone E,20.80,79.15,0.61,0.58,0.55,0.52

@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        MOIL Smart Mining AI
+    </title>
+
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+    </script>
+
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<div class="sidebar">
+
+
+    <div class="logo">
+
+        ⛏️
+
+        <span>
+            MOIL AI
+        </span>
+
+    </div>
+
+
+    <p class="menu-title">
+        MAIN MENU
+    </p>
+
+
+    <a
+        href="#dashboard"
+        class="nav-link active"
+    >
+        📊 Dashboard
+    </a>
+
+
+    <a
+        href="#reserve-map"
+        class="nav-link"
+    >
+        🗺️ Reserve Map
+    </a>
+
+
+    <a
+        href="#production"
+        class="nav-link"
+    >
+        📈 Production
+    </a>
+
+
+    <a
+        href="#satellite"
+        class="nav-link"
+    >
+        🛰️ Satellite Intelligence
+    </a>
+
+
+    <a
+        href="#risk"
+        class="nav-link"
+    >
+        ⚠️ Risk Analysis
+    </a>
+
+
+    <a
+        href="#recommendations"
+        class="nav-link"
+    >
+        🤖 AI Recommendations
+    </a>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<div class="main">
+
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div>
+
+            <h1>
+                Smart Manganese Mining
+            </h1>
+
+            <p>
+                AI/ML & Space Technology Decision Support System
+            </p>
+
+        </div>
+
+
+        <div class="status">
+
+            <span class="status-dot"></span>
+
+            AI System Online
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =================================================
+         DASHBOARD
+    ================================================= -->
+
+    <section id="dashboard">
+
+
+        <div class="section-title">
+
+            <div>
+
+                <h2>
+                    Mining Overview
+                </h2>
+
+                <p>
+                    AI-powered mining insights and production monitoring
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="stats-grid">
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    ⛏️
+                </div>
+
+                <div>
+
+                    <p>
+                        Total Reserve
+                    </p>
+
+                    <h2>
+                        {{ data.total_reserve }} M MT
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    📈
+                </div>
+
+                <div>
+
+                    <p>
+                        Predicted Production
+                    </p>
+
+                    <h2 id="dashboardPrediction">
+
+                        {{ data.predicted_production }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🎯
+                </div>
+
+                <div>
+
+                    <p>
+                        Production Target
+                    </p>
+
+                    <h2 id="dashboardTarget">
+
+                        {{ data.production_target }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    ⚠️
+                </div>
+
+                <div>
+
+                    <p>
+                        Expected Shortfall
+                    </p>
+
+                    <h2 id="dashboardShortfall">
+
+                        {{ data.expected_shortfall }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         PRODUCTION PREDICTOR
+    ================================================= -->
+
+    <section
+        id="production"
+        class="content-section"
+    >
+
+
+        <div class="section-title">
+
+            <div>
+
+                <h2>
+                    🤖 AI Production Predictor
+                </h2>
+
+                <p>
+                    Predict production from operational and environmental conditions
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="prediction-container">
+
+
+            <!-- INPUT -->
+
+            <div class="input-panel">
+
+                <h3>
+                    Mining Conditions
+                </h3>
+
+
+                <p class="input-description">
+
+                    Enter current operational and environmental conditions.
+
+                </p>
+
+
+
+                <div class="input-group">
+
+                    <label>
+                        🌧️ Rainfall (mm)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="rainfall"
+                        value="18"
+                        min="0"
+                        step="0.1"
+                    >
+
+                </div>
+
+
+
+                <div class="input-group">
+
+                    <label>
+                        ⚙️ Equipment Downtime (hours)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="equipment_downtime"
+                        value="8"
+                        min="0"
+                        step="0.1"
+                    >
+
+                </div>
+
+
+
+                <div class="input-group">
+
+                    <label>
+                        💥 Blasting Delay (hours)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="blasting_delay"
+                        value="3"
+                        min="0"
+                        step="0.1"
+                    >
+
+                </div>
+
+
+
+                <div class="input-group">
+
+                    <label>
+                        🕐 Working Hours
+                    </label>
+
+                    <input
+                        type="number"
+                        id="working_hours"
+                        value="9"
+                        min="1"
+                        step="0.1"
+                    >
+
+                </div>
+
+
+
+                <div class="input-group">
+
+                    <label>
+                        🔧 Equipment Availability (%)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="equipment_availability"
+                        value="92"
+                        min="0"
+                        max="100"
+                        step="0.1"
+                    >
+
+                </div>
+
+
+
+                <button
+                    class="predict-btn"
+                    onclick="predictProduction()"
+                >
+
+                    🚀 Predict Production
+
+                </button>
+
+
+
+                <!-- DEMO BUTTONS -->
+
+                <div
+                    style="
+                        display:grid;
+                        grid-template-columns:1fr 1fr;
+                        gap:10px;
+                        margin-top:10px;
+                    "
+                >
+
+                    <button
+                        class="predict-btn"
+                        onclick="loadNormalDemo()"
+                        style="
+                            background:#16a34a;
+                        "
+                    >
+
+                        ✅ Normal Demo
+
+                    </button>
+
+
+                    <button
+                        class="predict-btn"
+                        onclick="loadStressDemo()"
+                        style="
+                            background:#dc2626;
+                        "
+                    >
+
+                        🚨 Stress Demo
+
+                    </button>
+
+                </div>
+
+
+
+                <button
+                    class="predict-btn"
+                    onclick="resetDemo()"
+                    style="
+                        margin-top:10px;
+                        background:#475569;
+                    "
+                >
+
+                    🔄 Reset
+
+                </button>
+
+
+                <p
+                    id="predictionError"
+                    class="prediction-error">
+                </p>
+
+            </div>
+
+
+
+            <!-- RESULT -->
+
+            <div class="prediction-result">
+
+                <div class="result-header">
+
+                    <h3>
+                        AI Prediction Result
+                    </h3>
+
+
+                    <span id="resultRisk">
+
+                        {{ data.risk }}
+
+                    </span>
+
+                </div>
+
+
+
+                <div class="result-main">
+
+                    <p>
+                        Predicted Production
+                    </p>
+
+
+                    <h1 id="resultProduction">
+
+                        {{ data.predicted_production }}
+
+                    </h1>
+
+
+                    <span>
+                        tonnes
+                    </span>
+
+                </div>
+
+
+
+                <div class="result-grid">
+
+
+                    <div class="result-box">
+
+                        <p>
+                            Target
+                        </p>
+
+                        <h3 id="resultTarget">
+
+                            {{ data.production_target }}
+
+                        </h3>
+
+                        <small>
+                            tonnes
+                        </small>
+
+                    </div>
+
+
+
+                    <div class="result-box">
+
+                        <p>
+                            Expected Shortfall
+                        </p>
+
+                        <h3 id="resultShortfall">
+
+                            {{ data.expected_shortfall }}
+
+                        </h3>
+
+                        <small>
+                            tonnes
+                        </small>
+
+                    </div>
+
+
+
+                    <div class="result-box">
+
+                        <p>
+                            Shortfall %
+                        </p>
+
+                        <h3 id="resultPercentage">
+
+                            {{ data.risk_score }}%
+
+                        </h3>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="prediction-recommendation">
+
+                    <h4>
+                        💡 AI Recommendation
+                    </h4>
+
+
+                    <p id="resultRecommendation">
+
+                        {{ data.recommendation_text }}
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         RESERVE MAP
+    ================================================= -->
+
+    <section
+        id="reserve-map"
+        class="content-section"
+    >
+
+
+        <div class="section-title">
+
+            <div>
+
+                <h2>
+                    🗺️ Manganese Exploration Potential Map
+                </h2>
+
+                <p>
+                    AI-assisted exploration assessment
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="map-container">
+
+            <div id="map"></div>
+
+        </div>
+
+
+
+        <div class="exploration-score">
+
+            <div>
+
+                <p>
+                    Selected Zone
+                </p>
+
+
+                <h1 id="selectedZone">
+                    Loading...
+                </h1>
+
+            </div>
+
+
+
+            <div class="score-message">
+
+                <span id="selectedScore">
+                    --
+                </span>
+
+
+                <p id="selectedDetails">
+                    Loading exploration data...
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <p
+            style="
+                margin-top:12px;
+                color:#6b7280;
+                font-size:11px;
+            "
+        >
+
+            Prototype note: exploration values are simulated
+            demonstration data.
+
+        </p>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         SATELLITE
+    ================================================= -->
+
+    <section
+        id="satellite"
+        class="content-section"
+    >
+
+
+        <div class="section-title">
+
+            <div>
+
+                <h2>
+                    🛰️ Satellite Intelligence
+                </h2>
+
+                <p>
+                    Remote-sensing and environmental indicators
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="satellite-overview">
+
+
+            <div class="satellite-main-card">
+
+                <div class="satellite-icon">
+                    🛰️
+                </div>
+
+
+                <div>
+
+                    <p>
+                        Remote-Sensing Signal
+                    </p>
+
+
+                    <h1>
+                        {{ data.satellite_indicator }}
+                    </h1>
+
+
+                    <span>
+                        Composite satellite indicator
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="satellite-status-card">
+
+                <span class="satellite-status-dot"></span>
+
+
+                <div>
+
+                    <strong>
+                        Satellite Layer Active
+                    </strong>
+
+
+                    <p>
+                        Environmental signals available
+                        for exploration assessment
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="satellite-grid">
+
+
+            <div class="satellite-card">
+
+                <div class="satellite-card-top">
+
+                    <span class="satellite-card-icon">
+                        🌿
+                    </span>
+
+
+                    <span class="satellite-card-label">
+                        NDVI
+                    </span>
+
+                </div>
+
+
+                <h3>
+                    0.64
+                </h3>
+
+
+                <p>
+                    Vegetation index
+                </p>
+
+
+                <div class="satellite-mini-bar">
+
+                    <div
+                        class="satellite-mini-fill"
+                        style="width:64%"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="satellite-card">
+
+                <div class="satellite-card-top">
+
+                    <span class="satellite-card-icon">
+                        💧
+                    </span>
+
+
+                    <span class="satellite-card-label">
+                        Soil Moisture
+                    </span>
+
+                </div>
+
+
+                <h3>
+                    0.72
+                </h3>
+
+
+                <p>
+                    Surface moisture signal
+                </p>
+
+
+                <div class="satellite-mini-bar">
+
+                    <div
+                        class="satellite-mini-fill"
+                        style="width:72%"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="satellite-card">
+
+                <div class="satellite-card-top">
+
+                    <span class="satellite-card-icon">
+                        🌡️
+                    </span>
+
+
+                    <span class="satellite-card-label">
+                        Land Temperature
+                    </span>
+
+                </div>
+
+
+                <h3>
+                    31.4°C
+                </h3>
+
+
+                <p>
+                    Land surface temperature
+                </p>
+
+
+                <div class="satellite-mini-bar">
+
+                    <div
+                        class="satellite-mini-fill"
+                        style="width:68%"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="satellite-card">
+
+                <div class="satellite-card-top">
+
+                    <span class="satellite-card-icon">
+                        🌧️
+                    </span>
+
+
+                    <span class="satellite-card-label">
+                        Rainfall
+                    </span>
+
+                </div>
+
+
+                <h3>
+                    18 mm
+                </h3>
+
+
+                <p>
+                    Environmental condition
+                </p>
+
+
+                <div class="satellite-mini-bar">
+
+                    <div
+                        class="satellite-mini-fill"
+                        style="width:45%"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="satellite-explanation">
+
+            <div class="satellite-explanation-icon">
+                🧠
+            </div>
+
+
+            <div>
+
+                <h3>
+                    How Space Technology Supports the AI
+                </h3>
+
+
+                <p>
+
+                    Surface and environmental indicators are
+                    combined with geological and subsurface
+                    information to identify areas with higher
+                    exploration potential.
+
+                </p>
+
+
+                <p>
+
+                    The satellite layer supports exploration
+                    assessment; it does not directly detect
+                    underground manganese deposits.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="satellite-demo-note">
+
+            <strong>
+                Prototype Data Notice
+            </strong>
+
+
+            <span>
+
+                Satellite and exploration values shown here
+                are simulated demonstration data.
+
+            </span>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         INDICATORS
+    ================================================= -->
+
+    <section class="content-section">
+
+
+        <div class="section-title">
+
+            <div>
+
+                <h2>
+                    🔬 Combined Exploration Indicators
+                </h2>
+
+                <p>
+                    Multiple signals combined for exploration assessment
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="indicator-grid">
+
+
+            <div class="indicator-card">
+
+                <div class="indicator-header">
+
+                    <span>
+                        Satellite Indicator
+                    </span>
+
+
+                    <strong>
+                        {{ data.satellite_indicator }}
+                    </strong>
+
+                </div>
+
+
+                <div class="indicator-bar">
+
+                    <div
+                        class="indicator-fill"
+                        data-value="{{ data.satellite_indicator }}"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="indicator-card">
+
+                <div class="indicator-header">
+
+                    <span>
+                        Geological Indicator
+                    </span>
+
+
+                    <strong>
+                        {{ data.geological_indicator }}
+                    </strong>
+
+                </div>
+
+
+                <div class="indicator-bar">
+
+                    <div
+                        class="indicator-fill"
+                        data-value="{{ data.geological_indicator }}"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="indicator-card">
+
+                <div class="indicator-header">
+
+                    <span>
+                        Soil Indicator
+                    </span>
+
+
+                    <strong>
+                        {{ data.soil_indicator }}
+                    </strong>
+
+                </div>
+
+
+                <div class="indicator-bar">
+
+                    <div
+                        class="indicator-fill"
+                        data-value="{{ data.soil_indicator }}"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="indicator-card">
+
+                <div class="indicator-header">
+
+                    <span>
+                        Vegetation Index
+                    </span>
+
+
+                    <strong>
+                        {{ data.vegetation_indicator }}
+                    </strong>
+
+                </div>
+
+
+                <div class="indicator-bar">
+
+                    <div
+                        class="indicator-fill"
+                        data-value="{{ data.vegetation_indicator }}"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="exploration-score">
+
+            <div>
+
+                <p>
+                    AI Exploration Potential
+                </p>
+
+
+                <h1>
+                    {{ data.exploration_score }}%
+                </h1>
+
+            </div>
+
+
+            <div class="score-message">
+
+                <span>
+                    HIGH POTENTIAL
+                </span>
+
+
+                <p>
+                    Combined indicators show strong exploration potential in the selected demonstration zone.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         CHART
+    ================================================= -->
+
+    <section class="content-section">
+
+
+        <div class="section-title">
+
+            <div>
+
+                <h2>
+                    📈 Production Forecast
+                </h2>
+
+                <p>
+                    Predicted production compared with target
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="chart-container">
+
+            <canvas id="productionChart"></canvas>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         RISK
+    ================================================= -->
+
+    <section
+        id="risk"
+        class="content-section"
+    >
+
+
+        <div class="section-title">
+
+            <div>
+
+                <h2>
+                    ⚠️ Production Risk Analysis
+                </h2>
+
+                <p>
+                    AI-based assessment of production shortfall
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="risk-panel">
+
+
+            <div class="risk-info">
+
+                <p>
+                    Current Production Risk
+                </p>
+
+
+                <h1 id="dashboardRisk">
+
+                    {{ data.risk }}
+
+                </h1>
+
+            </div>
+
+
+            <div class="risk-meter">
+
+                <div class="risk-bar">
+
+                    <div
+                        class="risk-fill"
+                        data-value="{{ data.risk_score }}"
+                    ></div>
+
+                </div>
+
+
+                <div class="risk-scale">
+
+                    <span>
+                        LOW
+                    </span>
+
+
+                    <span>
+                        MEDIUM
+                    </span>
+
+
+                    <span>
+                        HIGH
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         RECOMMENDATIONS
+    ================================================= -->
+
+    <section
+        id="recommendations"
+        class="content-section"
+    >
+
+
+        <div class="section-title">
+
+            <div>
+
+                <h2>
+                    🤖 AI Recommendations
+                </h2>
+
+                <p>
+                    Suggested corrective actions
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="recommendation-card">
+
+
+            <div class="recommendation-icon">
+                🤖
+            </div>
+
+
+            <div>
+
+                <h3 id="dashboardRecommendationTitle">
+
+                    {{ data.recommendation_title }}
+
+                </h3>
+
+
+                <p id="dashboardRecommendationText">
+
+                    {{ data.recommendation_text }}
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* =====================================================
+   PRODUCTION CHART
+===================================================== */
+
+let predictedProduction =
+    parseFloat(
+        document.getElementById(
+            "dashboardPrediction"
+        ).innerText
+    );
+
+
+let productionTarget =
+    parseFloat(
+        document.getElementById(
+            "dashboardTarget"
+        ).innerText
+    );
+
+
+const chartCanvas =
+    document.getElementById(
+        "productionChart"
+    );
+
+
+const productionChart =
+    new Chart(
+
+        chartCanvas,
+
+        {
+
+            type:
+                "bar",
+
+            data: {
+
+                labels: [
+
+                    "Predicted Production",
+
+                    "Production Target"
+
+                ],
+
+                datasets: [
+
+                    {
+
+                        label:
+                            "Production (tonnes)",
+
+                        data: [
+
+                            predictedProduction,
+
+                            productionTarget
+
+                        ]
+
+                    }
+
+                ]
+
+            },
+
+            options: {
+
+                responsive:
+                    true,
+
+                maintainAspectRatio:
+                    false,
+
+                plugins: {
+
+                    legend: {
+
+                        display:
+                            false
+
+                    }
+
+                },
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero:
+                            true
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    );
+
+
+
+/* =====================================================
+   MAP
+===================================================== */
+
+const map =
+    L.map(
+        "map"
+    ).setView(
+
+        [21.15, 79.08],
+
+        7
+
+    );
+
+
+L.tileLayer(
+
+    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+
+    {
+
+        attribution:
+            "&copy; OpenStreetMap contributors"
+
+    }
+
+).addTo(map);
+
+
+
+/* =====================================================
+   EXPLORATION DATA
+===================================================== */
+
+async function loadExplorationData() {
+
+    try {
+
+        const response =
+            await fetch(
+                "/exploration-data"
+            );
+
+
+        const result =
+            await response.json();
+
+
+        if (!result.success) {
+
+            console.error(
+                result.error
+            );
+
+            return;
+
+        }
+
+
+        result.zones.forEach(
+
+            zone => {
+
+                addZoneToMap(
+                    zone
+                );
+
+            }
+
+        );
+
+
+        if (
+            result.zones.length > 0
+        ) {
+
+            showZone(
+                result.zones[0]
+            );
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Exploration data error:",
+            error
+        );
+
+    }
+
+}
+
+
+
+/* =====================================================
+   ADD MAP ZONE
+===================================================== */
+
+function addZoneToMap(zone) {
+
+
+    const marker =
+        L.circleMarker(
+
+            [
+
+                zone.lat,
+
+                zone.lon
+
+            ],
+
+            {
+
+                radius:
+                    13,
+
+                fillOpacity:
+                    0.75,
+
+                weight:
+                    2
+
+            }
+
+        );
+
+
+    marker.addTo(map);
+
+
+    marker.bindPopup(
+
+        `
+
+        <div style="min-width:200px">
+
+            <h3>
+                ${zone.name}
+            </h3>
+
+
+            <p>
+
+                <b>
+                    Exploration Potential:
+                </b>
+
+                ${zone.score}%
+
+            </p>
+
+
+            <hr>
+
+
+            <p>
+                🛰️ Satellite:
+                ${Math.round(
+                    zone.satellite * 100
+                )}%
+            </p>
+
+
+            <p>
+                🪨 Geological:
+                ${Math.round(
+                    zone.geological * 100
+                )}%
+            </p>
+
+
+            <p>
+                💧 Soil:
+                ${Math.round(
+                    zone.soil * 100
+                )}%
+            </p>
+
+
+            <p>
+                🌿 Vegetation:
+                ${Math.round(
+                    zone.vegetation * 100
+                )}%
+            </p>
+
+        </div>
+
+        `
+
+    );
+
+
+    marker.on(
+
+        "click",
+
+        function() {
+
+            showZone(
+                zone
+            );
+
+        }
+
+    );
+
+}
+
+
+
+/* =====================================================
+   SELECTED ZONE
+===================================================== */
+
+function showZone(zone) {
+
+
+    document.getElementById(
+        "selectedZone"
+    ).innerText =
+        zone.name;
+
+
+    document.getElementById(
+        "selectedScore"
+    ).innerText =
+        zone.score +
+        "% POTENTIAL";
+
+
+    document.getElementById(
+        "selectedDetails"
+    ).innerText =
+
+        "Satellite: " +
+        Math.round(
+            zone.satellite * 100
+        ) +
+        "% | Geological: " +
+        Math.round(
+            zone.geological * 100
+        ) +
+        "% | Soil: " +
+        Math.round(
+            zone.soil * 100
+        ) +
+        "% | Vegetation: " +
+        Math.round(
+            zone.vegetation * 100
+        ) +
+        "%";
+
+}
+
+
+
+/* =====================================================
+   LOAD EXPLORATION DATA
+===================================================== */
+
+loadExplorationData();
+
+
+
+/* =====================================================
+   INDICATOR BARS
+===================================================== */
+
+document
+    .querySelectorAll(
+        ".indicator-fill"
+    )
+    .forEach(
+
+        bar => {
+
+            const value =
+                parseFloat(
+                    bar.dataset.value
+                ) * 100;
+
+
+            bar.style.width =
+                value + "%";
+
+        }
+
+    );
+
+
+
+/* =====================================================
+   RISK BAR
+===================================================== */
+
+const riskBar =
+    document.querySelector(
+        ".risk-fill"
+    );
+
+
+if (riskBar) {
+
+    const value =
+        parseFloat(
+            riskBar.dataset.value
+        );
+
+
+    riskBar.style.width =
+        Math.min(
+            value,
+            100
+        ) + "%";
+
+}
+
+
+
+/* =====================================================
+   UPDATE RISK
+===================================================== */
+
+function updateRiskDisplay(
+
+    risk,
+
+    shortfallPercentage
+
+) {
+
+
+    const riskBadge =
+        document.getElementById(
+            "resultRisk"
+        );
+
+
+    const dashboardRisk =
+        document.getElementById(
+            "dashboardRisk"
+        );
+
+
+    const riskFill =
+        document.querySelector(
+            ".risk-fill"
+        );
+
+
+    riskBadge.classList.remove(
+
+        "risk-low",
+
+        "risk-medium",
+
+        "risk-high"
+
+    );
+
+
+    if (
+        risk === "LOW"
+    ) {
+
+        riskBadge.classList.add(
+            "risk-low"
+        );
+
+
+        dashboardRisk.style.color =
+            "#22c55e";
+
+    }
+
+
+    else if (
+        risk === "MEDIUM"
+    ) {
+
+        riskBadge.classList.add(
+            "risk-medium"
+        );
+
+
+        dashboardRisk.style.color =
+            "#facc15";
+
+    }
+
+
+    else {
+
+        riskBadge.classList.add(
+            "risk-high"
+        );
+
+
+        dashboardRisk.style.color =
+            "#f87171";
+
+    }
+
+
+    riskBadge.innerText =
+        risk;
+
+
+    dashboardRisk.innerText =
+        risk;
+
+
+    if (riskFill) {
+
+        riskFill.style.width =
+            Math.min(
+                shortfallPercentage,
+                100
+            ) + "%";
+
+    }
+
+}
+
+
+
+/* =====================================================
+   PREDICTION
+===================================================== */
+
+async function predictProduction() {
+
+
+    const errorElement =
+        document.getElementById(
+            "predictionError"
+        );
+
+
+    errorElement.innerText =
+        "";
+
+
+    const rainfall =
+        parseFloat(
+            document.getElementById(
+                "rainfall"
+            ).value
+        );
+
+
+    const equipmentDowntime =
+        parseFloat(
+            document.getElementById(
+                "equipment_downtime"
+            ).value
+        );
+
+
+    const blastingDelay =
+        parseFloat(
+            document.getElementById(
+                "blasting_delay"
+            ).value
+        );
+
+
+    const workingHours =
+        parseFloat(
+            document.getElementById(
+                "working_hours"
+            ).value
+        );
+
+
+    const equipmentAvailability =
+        parseFloat(
+            document.getElementById(
+                "equipment_availability"
+            ).value
+        );
+
+
+    if (
+
+        isNaN(rainfall) ||
+
+        isNaN(equipmentDowntime) ||
+
+        isNaN(blastingDelay) ||
+
+        isNaN(workingHours) ||
+
+        isNaN(equipmentAvailability)
+
+    ) {
+
+        errorElement.innerText =
+            "Please enter values in all fields.";
+
+        return;
+
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+
+                "/predict",
+
+                {
+
+                    method:
+                        "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            rainfall:
+                                rainfall,
+
+                            equipment_downtime:
+                                equipmentDowntime,
+
+                            blasting_delay:
+                                blastingDelay,
+
+                            working_hours:
+                                workingHours,
+
+                            equipment_availability:
+                                equipmentAvailability
+
+                        })
+
+                }
+
+            );
+
+
+        const result =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            errorElement.innerText =
+                result.error ||
+                "Prediction failed.";
+
+            return;
+
+        }
+
+
+        document.getElementById(
+            "resultProduction"
+        ).innerText =
+            result.predicted_production;
+
+
+        document.getElementById(
+            "resultTarget"
+        ).innerText =
+            result.target;
+
+
+        document.getElementById(
+            "resultShortfall"
+        ).innerText =
+            result.shortfall;
+
+
+        document.getElementById(
+            "resultPercentage"
+        ).innerText =
+            result.shortfall_percentage +
+            "%";
+
+
+        document.getElementById(
+            "resultRecommendation"
+        ).innerText =
+            result.recommendation;
+
+
+        document.getElementById(
+            "dashboardPrediction"
+        ).innerText =
+            result.predicted_production;
+
+
+        document.getElementById(
+            "dashboardShortfall"
+        ).innerText =
+            result.shortfall;
+
+
+        updateRiskDisplay(
+
+            result.risk,
+
+            result.shortfall_percentage
+
+        );
+
+
+        document.getElementById(
+            "dashboardRecommendationTitle"
+        ).innerText =
+            result.recommendation_title;
+
+
+        document.getElementById(
+            "dashboardRecommendationText"
+        ).innerText =
+            result.recommendation;
+
+
+        productionChart
+            .data
+            .datasets[0]
+            .data = [
+
+                result.predicted_production,
+
+                result.target
+
+            ];
+
+
+        productionChart.update();
+
+    }
+
+
+    catch (error) {
+
+        errorElement.innerText =
+            "Unable to connect to the AI prediction server.";
+
+    }
+
+}
+
+
+
+/* =====================================================
+   NORMAL DEMO
+===================================================== */
+
+function loadNormalDemo() {
+
+
+    document.getElementById(
+        "rainfall"
+    ).value =
+        18;
+
+
+    document.getElementById(
+        "equipment_downtime"
+    ).value =
+        8;
+
+
+    document.getElementById(
+        "blasting_delay"
+    ).value =
+        3;
+
+
+    document.getElementById(
+        "working_hours"
+    ).value =
+        9;
+
+
+    document.getElementById(
+        "equipment_availability"
+    ).value =
+        92;
+
+
+    predictProduction();
+
+}
+
+
+
+/* =====================================================
+   STRESS DEMO
+===================================================== */
+
+function loadStressDemo() {
+
+
+    document.getElementById(
+        "rainfall"
+    ).value =
+        80;
+
+
+    document.getElementById(
+        "equipment_downtime"
+    ).value =
+        30;
+
+
+    document.getElementById(
+        "blasting_delay"
+    ).value =
+        15;
+
+
+    document.getElementById(
+        "working_hours"
+    ).value =
+        6;
+
+
+    document.getElementById(
+        "equipment_availability"
+    ).value =
+        50;
+
+
+    predictProduction();
+
+}
+
+
+
+/* =====================================================
+   RESET
+===================================================== */
+
+function resetDemo() {
+
+
+    loadNormalDemo();
+
+}
+
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+const navLinks =
+    document.querySelectorAll(
+        ".nav-link"
+    );
+
+
+navLinks.forEach(
+
+    link => {
+
+        link.addEventListener(
+
+            "click",
+
+            () => {
+
+                navLinks.forEach(
+
+                    item => {
+
+                        item.classList.remove(
+                            "active"
+                        );
+
+                    }
+
+                );
+
+
+                link.classList.add(
+                    "active"
+                );
+
+            }
+
+        );
+
+    }
+
+);
+
+</script>
+
+
+</body>
+
+</html>
